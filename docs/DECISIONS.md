@@ -1,5 +1,10 @@
 # Decisions and phase log
 
+## Career publication policy
+
+- Canonical career content lives in `src/content/`; documentation and tests must not retain rejected drafts or private editorial context.
+- Test approved public wording and behavior without quoting unpublished alternatives. Keep publication approval scoped to each independent achievement.
+
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
 - Keep menu state local to `App`; reset it with one cleaned-up `resize` listener when the viewport crosses above the existing 760 px CSS breakpoint. Do not persist or globalize this transient UI state.
