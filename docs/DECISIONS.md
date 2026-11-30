@@ -5,6 +5,11 @@
 - Canonical career content lives in `src/content/`; documentation and tests must not retain rejected drafts or private editorial context.
 - Test approved public wording and behavior without quoting unpublished alternatives. Keep publication approval scoped to each independent achievement.
 
+## Release-readiness validation scope (2026-12-01)
+
+- Keep repository-local linked worktrees under `.worktrees/` outside the root ESLint traversal: each is an independent checkout and must be validated in its own worktree and dependency context. Do not exclude production sources, tests, or the root `examples/` path from the current repository's lint scope.
+- Preserve `eslint .` as the single root lint entry point and add only the narrow `.worktrees/**` ignore. This restores local/CI parity without disabling rules, editing historical examples, or changing CI jobs.
+
 ## Content stabilization and development governance (2026-12-01)
 
 - Classify this iteration as Sensitive because it changes public commercial case-study content and confidentiality controls. Keep implementation isolated on `chore/portfolio-content-governance`; push, PR, merge, and deployment remain separately owner-gated.

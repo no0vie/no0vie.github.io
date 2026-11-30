@@ -1,5 +1,13 @@
 # QA evidence and open checks
 
+## Release readiness — validation scope and PDF review (2026-12-01)
+
+- Root cause: `npm run lint` invokes `eslint .`, and the root flat configuration did not ignore repository-local linked worktrees. All 358 current errors came from `.worktrees/public-service-reliability/`, an independent working copy with its own dependency/configuration state. The current local `examples/` directory contains only an untracked `.DS_Store` and produced zero lint errors; it remains in ESLint scope.
+- Added only `.worktrees/**` to the root ESLint ignore list. Production sources, maintained scripts, tests, E2E, configuration, and any future `examples/` source files remain covered. No lint rule was disabled, no historical material was reformatted, and no worktree was removed.
+- `npm run validate` passed as one command: format check, whole-current-worktree ESLint, strict typecheck, 139/139 unit tests, production build with both mandatory PDFs, and 75/75 Playwright tests. Build retained the existing non-fatal Zod annotation and large-chunk warnings.
+- Both generated PDFs were opened with macOS PDFKit, text-extracted, link-inspected, rendered page by page to temporary PNGs, and visually reviewed. RU has 3 non-empty pages and EN has 2; no clipping, unreadable wrapping, blank pages, replacement glyphs, or Cyrillic defects were found. FRUCT renders October 2015–December 2016 in both locales, and the current commercial experience matches the approved canonical content.
+- Each PDF contains 11 valid link annotations. No loopback links were found; owner-approved mail/contact links, verified experience links, and locale-correct portfolio/project links are present. Structural build checks and E2E PDF download/print checks also passed. External availability remains point-in-time and was not revalidated over the network.
+
 ## Content stabilization and development governance (2026-12-01)
 
 - Classified as Sensitive. Work is isolated on `chore/portfolio-content-governance` from base `2ef4443293728b5723882b417e9383d7c7e0afe0`; PR #14 was confirmed merged through the GitHub API before implementation. No push, PR, merge, or deployment was performed.

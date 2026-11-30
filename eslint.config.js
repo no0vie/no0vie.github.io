@@ -10,6 +10,7 @@ export default tseslint.config(
       'dist/**',
       'node_modules/**',
       '.npm-cache/**',
+      '.worktrees/**',
       'playwright-report/**',
       'test-results/**',
     ],
