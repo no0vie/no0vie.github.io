@@ -55,7 +55,7 @@ export const seedContent = {
       telegram: 'https://t.me/no_0vie',
       whatsapp: 'https://wa.me/qr/XFZZQSNXJCSBL1',
     },
-    updated: '2026-11-28',
+    updated: '2026-11-30',
   },
   availability: {
     status: 'available',
@@ -90,8 +90,8 @@ export const seedContent = {
       id: 'public-service-reliability',
       heading: localized('Надёжность публичных сервисов', 'Public-facing service reliability'),
       text: localized(
-        'Повысил надёжность существующего публичного сервиса, устранил причину передачи некорректных заявок в бизнес-системы и обеспечил выпуск исправления в день обращения маркетинга.',
-        'Improved the reliability of an existing public-facing service, resolved the root cause of invalid submissions reaching business systems, and delivered the fix on the same day it was reported by marketing.',
+        'Повысил надёжность существующего публичного веб-сервиса: улучшил изоляцию тестовых сред и надёжность интеграций, усилил серверную валидацию и внедрил дополнительную защиту API. Обеспечил оперативный выпуск исправления в production во взаимодействии с бизнес-подразделением.',
+        'Improved the reliability of an existing public-facing web service by strengthening test-environment isolation, integration reliability, server-side validation, and API protection. Delivered a timely production fix in collaboration with business stakeholders.',
       ),
     },
   ],
@@ -136,13 +136,13 @@ export const seedContent = {
         ),
         achievement(
           'public-service-reliability',
-          'В ходе развития существующего публичного лендинга выявил и устранил накопленный технический долг, повысил надёжность интеграций, внедрил серверную валидацию и дополнительную защиту API. Обеспечил выпуск исправления в production в день обращения маркетинга.',
-          'Identified and addressed pre-existing technical debt while enhancing an existing public-facing landing page. Improved integration reliability, implemented server-side validation and additional API protection, and delivered a production fix on the same day the issue was reported by marketing.',
+          'Повысил надёжность существующего публичного веб-сервиса: улучшил изоляцию тестовых сред и надёжность интеграций, усилил серверную валидацию и внедрил дополнительную защиту API. Обеспечил оперативный выпуск исправления в production во взаимодействии с бизнес-подразделением.',
+          'Improved the reliability of an existing public-facing web service by strengthening test-environment isolation, integration reliability, server-side validation, and API protection. Delivered a timely production fix in collaboration with business stakeholders.',
         ),
         achievement(
           'regulatory-compliance',
-          'В рамках комплексного развития всех публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ), способствуя снижению правовых и финансовых рисков компании.',
-          'Adapted shared technical solutions across all public-facing landing pages to support compliance with applicable personal data protection requirements, helping mitigate regulatory and financial risks for the company.',
+          'В рамках комплексного развития публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ), способствуя снижению правовых и финансовых рисков компании.',
+          'Adapted shared technical solutions across public-facing landing pages to support applicable personal data protection requirements, helping mitigate regulatory and financial risks.',
         ),
         achievement(
           'crm-trends-landing',
@@ -309,9 +309,9 @@ export const seedContent = {
         'Разработчик ПО (внештатная почасовая работа)',
         'Software Developer (part-time, hourly paid contractor)',
       ),
-      start: '2015-07',
+      start: '2015-10',
       end: '2016-12',
-      datePrecision: 'approximate',
+      datePrecision: 'exact',
       overview: localized(
         'Разработка систем управления светодиодными информационными табло и несложных веб-интерфейсов для их настройки.',
         'Developed LED information-display control systems and simple web interfaces for configuring them.',

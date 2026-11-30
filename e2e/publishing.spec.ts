@@ -51,12 +51,14 @@ for (const locale of ['ru', 'en']) {
     const page = await context.newPage();
     await page.goto(locale);
     await expect(page.locator('.experience-card')).toHaveCount(4);
-    await expect(page.locator('.experience-card').last()).toContainText('2015–2016');
+    await expect(page.locator('.experience-card').last()).toContainText(
+      locale === 'ru' ? 'окт. 2015 г. — дек. 2016 г.' : 'Oct 2015 — Dec 2016',
+    );
     const downloadLink = page.locator('a[download]');
     const href = await downloadLink.getAttribute('href');
     await expect(downloadLink).toHaveAttribute(
       'download',
-      `eugene-novikov-sse-2026-11-28-${locale}.pdf`,
+      `eugene-novikov-sse-2026-11-30-${locale}.pdf`,
     );
     const pdf = await request.get(href!);
     expect(pdf.status()).toBe(200);
@@ -66,7 +68,7 @@ for (const locale of ['ru', 'en']) {
     const downloadPromise = page.waitForEvent('download');
     await downloadLink.click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe(`eugene-novikov-sse-2026-11-28-${locale}.pdf`);
+    expect(download.suggestedFilename()).toBe(`eugene-novikov-sse-2026-11-30-${locale}.pdf`);
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.site-header')).toBeHidden();
     await expect(page.locator('.availability-status')).toBeHidden();

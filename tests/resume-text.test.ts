@@ -36,11 +36,13 @@ describe('resume clipboard blocks', () => {
 
     const ru = formatExperienceForClipboard(mts, 'ru');
     const en = formatExperienceForClipboard(mts, 'en');
-    expect(ru).toMatch(/существующего публичного лендинга.*технический долг/i);
-    expect(ru).toMatch(/всех публичных лендингов.*152-ФЗ/i);
+    expect(ru).toMatch(/существующего публичного веб-сервиса.*бизнес-подразделением/i);
+    expect(ru).toMatch(/комплексного развития публичных лендингов.*152-ФЗ/i);
     expect(ru).toMatch(/новый лендинг.*за один вечер.*AI-инструментов/i);
-    expect(en).toMatch(/pre-existing technical debt.*existing public-facing landing page/i);
-    expect(en).toMatch(/all public-facing landing pages.*personal data protection/i);
+    expect(en).toMatch(/existing public-facing web service.*business stakeholders/i);
+    expect(en).toMatch(
+      /shared technical solutions across public-facing landing pages.*personal data protection/i,
+    );
     expect(en).toMatch(/new event landing page.*single evening.*AI-assisted/i);
   });
 

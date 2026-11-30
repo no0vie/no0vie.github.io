@@ -138,7 +138,7 @@ type Project = {
 
 ### FRUCT Laboratory — 2015 to 2016
 
-Public employer label: «Лаборатория FRUCT, Ярославский государственный университет им. П. Г. Демидова» / “FRUCT Laboratory, P. G. Demidov Yaroslavl State University”. Role: «Разработчик ПО (внештатная почасовая работа)» / “Software Developer (part-time, hourly paid contractor)”. Internally retain approximate dates `2015-07`–`2016-12` with `datePrecision: 'approximate'`; publicly show only `2015–2016`.
+Public employer label: «Лаборатория FRUCT, Ярославский государственный университет им. П. Г. Демидова» / “FRUCT Laboratory, P. G. Demidov Yaroslavl State University”. Role: «Разработчик ПО (внештатная почасовая работа)» / “Software Developer (part-time, hourly paid contractor)”. Retain the owner-confirmed dates `2015-10`–`2016-12` with `datePrecision: 'exact'`; publicly render October 2015–December 2016 in the active locale.
 
 - Paid university-laboratory work on software for LED information displays.
 - Independently developed the specific software used to control information displays for a glass factory in Gus-Khrustalny, and contributed to petrol-station and sports-display solutions. The independent contribution applies to that specific software, not to the entire system or hardware.

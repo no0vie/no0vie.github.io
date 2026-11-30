@@ -51,7 +51,9 @@ for (const locale of ['ru', 'en'] as const) {
     expect(html.match(/class="evolution-node"/g)).toHaveLength(4);
     expect(html.match(/class="evolution-panel"/g)).toHaveLength(4);
     expect(html.match(/class="evolution-milestone"/g)).toHaveLength(1);
-    expect(html).toMatch(/2015–2016/);
+    expect(html).toMatch(
+      locale === 'ru' ? /окт\. 2015 г\. — дек\. 2016 г\./ : /Oct 2015 — Dec 2016/,
+    );
     expect(html).toContain('https://github.com/no0vie/tic-tac-toe');
     expect(html).toContain('stage-panel-tensor');
     expect(html).toContain('stage-panel-mts-web-services');

@@ -292,12 +292,12 @@ describe('approved bilingual content', () => {
       'crm-trends-landing',
     ]);
     expect(mts?.achievements.find(({ id }) => id === 'public-service-reliability')?.text).toEqual({
-      ru: 'В ходе развития существующего публичного лендинга выявил и устранил накопленный технический долг, повысил надёжность интеграций, внедрил серверную валидацию и дополнительную защиту API. Обеспечил выпуск исправления в production в день обращения маркетинга.',
-      en: 'Identified and addressed pre-existing technical debt while enhancing an existing public-facing landing page. Improved integration reliability, implemented server-side validation and additional API protection, and delivered a production fix on the same day the issue was reported by marketing.',
+      ru: 'Повысил надёжность существующего публичного веб-сервиса: улучшил изоляцию тестовых сред и надёжность интеграций, усилил серверную валидацию и внедрил дополнительную защиту API. Обеспечил оперативный выпуск исправления в production во взаимодействии с бизнес-подразделением.',
+      en: 'Improved the reliability of an existing public-facing web service by strengthening test-environment isolation, integration reliability, server-side validation, and API protection. Delivered a timely production fix in collaboration with business stakeholders.',
     });
     expect(mts?.achievements.find(({ id }) => id === 'regulatory-compliance')?.text).toEqual({
-      ru: 'В рамках комплексного развития всех публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ), способствуя снижению правовых и финансовых рисков компании.',
-      en: 'Adapted shared technical solutions across all public-facing landing pages to support compliance with applicable personal data protection requirements, helping mitigate regulatory and financial risks for the company.',
+      ru: 'В рамках комплексного развития публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ), способствуя снижению правовых и финансовых рисков компании.',
+      en: 'Adapted shared technical solutions across public-facing landing pages to support applicable personal data protection requirements, helping mitigate regulatory and financial risks.',
     });
     expect(mts?.achievements.find(({ id }) => id === 'crm-trends-landing')?.text).toEqual({
       ru: 'Разработал новый лендинг для отраслевого мероприятия за один вечер с использованием AI-инструментов.',
@@ -333,8 +333,8 @@ describe('approved bilingual content', () => {
         en: 'Public-facing service reliability',
       },
       text: {
-        ru: 'Повысил надёжность существующего публичного сервиса, устранил причину передачи некорректных заявок в бизнес-системы и обеспечил выпуск исправления в день обращения маркетинга.',
-        en: 'Improved the reliability of an existing public-facing service, resolved the root cause of invalid submissions reaching business systems, and delivered the fix on the same day it was reported by marketing.',
+        ru: 'Повысил надёжность существующего публичного веб-сервиса: улучшил изоляцию тестовых сред и надёжность интеграций, усилил серверную валидацию и внедрил дополнительную защиту API. Обеспечил оперативный выпуск исправления в production во взаимодействии с бизнес-подразделением.',
+        en: 'Improved the reliability of an existing public-facing web service by strengthening test-environment isolation, integration reliability, server-side validation, and API protection. Delivered a timely production fix in collaboration with business stakeholders.',
       },
     });
 
@@ -357,19 +357,25 @@ describe('approved bilingual content', () => {
       'results',
       'lessons',
     ]);
-    expect(reliabilityCase.sections.broaderContext.ru).toMatch(
-      /всех публичных лендингов.*персональных данных.*правовых и финансовых рисков/i,
-    );
-    expect(reliabilityCase.sections.broaderContext.en).toMatch(
-      /all public-facing landing pages.*personal data protection.*regulatory and financial risks/i,
-    );
+    expect(reliabilityCase.sections.context).toEqual({
+      ru: 'В рамках развития существующих публичных веб-сервисов работал над повышением надёжности интеграций, качества обрабатываемых данных и совершенствованием общих технических решений.',
+      en: 'As part of the ongoing development of existing public-facing web services, I worked on improving integration reliability, data quality, and shared technical solutions.',
+    });
+    expect(reliabilityCase.sections.broaderContext).toEqual({
+      ru: 'В рамках комплексного развития публичных веб-сервисов адаптировал общие технические решения к применимым требованиям законодательства о персональных данных, способствуя снижению правовых и финансовых рисков компании.',
+      en: 'As part of the broader development of public-facing web services, I adapted shared technical solutions to support applicable personal data protection requirements, helping mitigate regulatory and financial risks.',
+    });
     expect(reliabilityCase.sections.environmentIsolation).toEqual({
-      ru: 'Исправил тестовые среды, исключив непреднамеренную отправку данных в бизнес-системы и сохранив возможность интеграционного тестирования.',
-      en: 'Corrected test-environment behavior to prevent unintended submissions to business systems while preserving integration testing.',
+      ru: 'Повысил изоляцию тестовых сред, сохранив возможность интеграционного тестирования.',
+      en: 'Improved test-environment isolation while preserving integration testing capabilities.',
     });
     expect(reliabilityCase.sections.apiProtection).toEqual({
-      ru: 'Добавил rate limiting как дополнительную меру защиты публичного API от избыточного потока повторных запросов.',
-      en: 'Added rate limiting as an additional safeguard for the public API against excessive repeated requests.',
+      ru: 'Внедрил дополнительную защиту публичного API с ограничением частоты запросов.',
+      en: 'Introduced request rate limiting as an additional safeguard for the public API.',
+    });
+    expect(reliabilityCase.sections.results).toEqual({
+      ru: 'Повысил надёжность интеграций и качество обрабатываемых данных, снизив риск избыточной операционной нагрузки на бизнес-подразделения.\n\nПо результатам наблюдения после выпуска изменений бизнес-подразделение отметило отсутствие ранее регулярно поступавших некорректных заявок. Штатная обработка корректных заявок сохранена, работоспособность сервиса дополнительно подтверждена контрольным тестированием.',
+      en: 'Improved integration reliability and data quality while reducing the risk of unnecessary operational workload for business teams.\n\nFollowing the production release, business stakeholders reported that previously recurring invalid submissions were no longer being observed. Valid submissions continued to be processed successfully, and service functionality was additionally verified through follow-up testing.',
     });
     expect(JSON.stringify(reliabilityCase)).not.toMatch(
       /процент|percent|порог|threshold|\/api\/|user id|идентификатор пользователя|до нуля|to zero/i,
@@ -384,9 +390,9 @@ describe('approved bilingual content', () => {
 
     const fruct = experience.find(({ id }) => id === 'fruct');
     expect(fruct).toMatchObject({
-      start: '2015-07',
+      start: '2015-10',
       end: '2016-12',
-      datePrecision: 'approximate',
+      datePrecision: 'exact',
     });
     expect(fruct?.role.ru).toMatch(/внештатная почасовая работа/i);
     expect(fruct?.role.en).toMatch(/hourly paid contractor/i);
