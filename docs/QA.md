@@ -1,5 +1,14 @@
 # QA evidence and open checks
 
+## Content stabilization and development governance (2026-12-01)
+
+- Classified as Sensitive. Work is isolated on `chore/portfolio-content-governance` from base `2ef4443293728b5723882b417e9383d7c7e0afe0`; PR #14 was confirmed merged through the GitHub API before implementation. No push, PR, merge, or deployment was performed.
+- TDD evidence: 47 focused content, clipboard, Evolution, and professional-CV tests failed on the previous wording/date baseline and passed after canonical updates. Final unit suite passed 139/139. Targeted ESLint for all changed TypeScript and E2E files passed; strict typecheck passed; editor diagnostics reported no errors or warnings.
+- Production build passed and generated static RU/EN pages, metadata, and both mandatory dated PDFs. Generated files are valid PDF 1.4 documents: EN is 2 pages (340 KiB) and RU is 3 pages (366 KiB). The full Playwright suite passed 75/75, including both localized reliability-case deep links, no-JavaScript content, accessibility, clipboard, PDF downloads, navigation, responsive layouts, and language switching.
+- `npm run format:check` passed. The complete `npm run validate` remains blocked at whole-worktree lint by 358 pre-existing errors under unrelated `examples/` and `.worktrees/` content; tests were not weakened and those areas were not modified. Remaining pipeline stages were run separately as described above.
+- Generated public HTML was checked for the removed risk-prone wording and unsupported absolute/quantitative claims; no matches were found. The final source/documentation diff was reviewed for credentials, personal data additions, internal infrastructure, commercial code, unsupported metrics, excessive security detail, and legal overstatement. Existing owner-approved contacts were unchanged.
+- Independent PDF text extraction and page-by-page visual inspection were unavailable because `pdfinfo` and `pdftotext` are not installed and no separate PDF rendering tool was available. Build structural validation, HTTP/download checks, MIME/signature checks, and browser print checks passed, but they do not replace human visual review.
+
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
 - Baseline before implementation: formatting, typecheck, 136/136 unit tests, production build and 62/62 E2E passed. Whole-worktree lint failed on 41 pre-existing errors in the untouched, untracked `examples/` working set.

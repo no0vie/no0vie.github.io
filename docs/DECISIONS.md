@@ -5,6 +5,14 @@
 - Canonical career content lives in `src/content/`; documentation and tests must not retain rejected drafts or private editorial context.
 - Test approved public wording and behavior without quoting unpublished alternatives. Keep publication approval scoped to each independent achievement.
 
+## Content stabilization and development governance (2026-12-01)
+
+- Classify this iteration as Sensitive because it changes public commercial case-study content and confidentiality controls. Keep implementation isolated on `chore/portfolio-content-governance`; push, PR, merge, and deployment remain separately owner-gated.
+- Use `docs/DEVELOPMENT_CONSTITUTION.md` as the reusable policy for stability, Spec-Driven Development, branch isolation, reviewability, engineering ownership, privacy, verification, publication control, reversibility, evidence, and Lightweight/Standard/Sensitive process levels.
+- Require a Pre-Push Security & Confidentiality Review of the complete base diff, all new commits and intermediate versions, messages, proposed PR text, and generated public artifacts. Sensitive changes require preliminary analysis plus a proposed independent second review before the first push.
+- Keep the three MTS landing-page achievements independent: the AI-assisted event landing page, reliability work on an existing service, and adaptation of shared solutions to personal-data requirements. The reliability case publishes only generalized implementation detail and reported post-release observation.
+- Use the owner-confirmed FRUCT period `2015-10`–`2016-12` with exact month precision. Continue deriving resume, Evolution, clipboard export, metadata, and PDF content from canonical typed records.
+
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
 - Keep menu state local to `App`; reset it with one cleaned-up `resize` listener when the viewport crosses above the existing 760 px CSS breakpoint. Do not persist or globalize this transient UI state.
@@ -170,7 +178,7 @@
 
 ## Portfolio update v4 (2026-10-22)
 
-- Added FRUCT as paid hourly external software-development experience with approximate internal dates (`2015-07`–`2016-12`) and public year-only rendering. It precedes Tensor and includes no invented tracker, customer, scale or commercial outcome.
+- Historical baseline: FRUCT was initially recorded with approximate internal dates and public year-only rendering. The owner-confirmed `2015-10`–`2016-12` exact period and localized month rendering supersede that baseline as of 2026-12-01. It precedes Tensor and includes no invented tracker, customer, scale or commercial outcome.
 - Added Tensor scholarship/Tic-Tac-Toe as a typed non-employment milestone. The URL `https://github.com/no0vie/tic-tac-toe` was verified through the public GitHub API and README; the milestone does not affect experience duration or top highlights.
 - Public positioning is now `Senior Software Engineer (Frontend-focused)` with a restrained Russian equivalent, per v4. Official historical job titles remain unchanged.
 - Availability now has `available | selective | unavailable | unknown`, `updatedAt`, `source` and optional `verifiedAt`; the current owner-approved manual value is emitted to `/availability.json` and reused by HTML/PDF.
