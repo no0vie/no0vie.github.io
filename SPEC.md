@@ -160,7 +160,7 @@ Role: Interface Developer / Разработчик интерфейсов. React
 
 - Product work on cart, checkout and address management UX, including user address management panels.
 - Participated in emergence and evolution of microfrontend architecture. Do not claim sole architect.
-- Participated in Memcached address-data caching optimization: noticeable reduction in address service load, positive but modest effect on frontend page-render metrics. **Do not publish remembered 10–15% as fact**, nor invent LCP/FCP/CLS.
+- Participated in Memcached address-data caching optimization: noticeable reduction in address service load, positive but modest effect on frontend page-render metrics. Do not publish an unsupported numerical estimate or invent LCP/FCP/CLS.
 - Frontend map preloading to improve responsiveness of address flows; no fabricated performance delta.
 - Participated in numerous A/B tests, independently conducted an experiment on faster address-button interaction. **Outcome unknown; do not claim positive result.**
 - Aviation delivery experiment: UI offered faster/more expensive versus slower/cheaper options; launched spring 2022; project did not succeed commercially due to external circumstances. **Do not claim commercial success or independently verify the cause from memory.** Describe neutrally if published, without blaming a named partner absent verified public evidence.

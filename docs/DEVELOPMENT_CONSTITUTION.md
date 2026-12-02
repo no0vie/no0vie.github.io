@@ -61,7 +61,7 @@ Before publishing a significant change, verify the implementation, run relevant 
 
 ## 8. Explicit Publication Control
 
-Implementation, local commit, push, pull request creation, merge, and deployment are separate stages. Approval for one stage does not authorize later stages. Significant changes to stable public products require explicit owner approval before publication.
+Implementation, local commit, push, pull request creation, merge, and deployment are separate technical stages. Approval must identify which stages it covers and must not silently imply authorization for undisclosed later actions. When automatic deployment is an established and agreed part of a project's release process, explicit merge approval may also authorize that deployment if the owner is informed before approving the merge. A separate deployment gate is required when project policy requires it, publication has elevated operational risk, release timing needs a separate decision, or automatic deployment was not included in the approval. Significant changes to stable public products require explicit owner approval before their first public publication.
 
 ## 9. Reversibility
 

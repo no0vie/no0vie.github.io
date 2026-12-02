@@ -15,8 +15,8 @@ export const mtsArchitectureAchievement = localized(
 );
 
 export const mtsOutcome = localized(
-  'Мастер каскадных кампаний был реализован в согласованные сроки, оправдал ожидания заказчика и показал положительный коммерческий результат.',
-  "The cascade campaign wizard was delivered on schedule, met the customer's expectations, and achieved a positive commercial outcome.",
+  'По оценке руководства, мастер каскадных кампаний был реализован в согласованные сроки, оправдал ожидания заказчика и показал положительный коммерческий результат.',
+  "According to management, the cascade campaign wizard was delivered on schedule, met the customer's expectations, and achieved a positive commercial outcome.",
 );
 
 export const mtsExtensibilityHighlight = {
@@ -26,8 +26,8 @@ export const mtsExtensibilityHighlight = {
     'Architecture designed for extensibility',
   ),
   text: localized(
-    'Спроектировал расширяемую архитектуру мастера каскадных кампаний, сократив добавление новых каналов и замену редакторов с примерно двух недель до 1–2 рабочих дней.',
-    'Designed an extensible cascade campaign wizard architecture, reducing the effort to add new channels or replace editors from roughly two weeks to 1–2 working days.',
+    'Спроектировал расширяемую архитектуру мастера каскадных кампаний, изолировав логику отдельных каналов и их формы от общего сценария. Благодаря этому добавление нового канала или замена редактора стали занимать 1–2 рабочих дня, включая исправления после тестирования, вместо примерно двухнедельного спринта в существовавшем механизме с аналогичной функциональностью.',
+    'Designed an extensible cascade campaign wizard architecture, separating channel-specific logic and forms from the shared workflow. This reduced the effort required to add a new channel or replace an editor to 1–2 working days, including post-testing fixes, compared with approximately a two-week sprint in the existing implementation of similar functionality.',
   ),
 } as const;
 
@@ -141,8 +141,8 @@ export const seedContent = {
         ),
         achievement(
           'regulatory-compliance',
-          'В рамках комплексного развития публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ), способствуя снижению правовых и финансовых рисков компании.',
-          'Adapted shared technical solutions across public-facing landing pages to support applicable personal data protection requirements, helping mitigate regulatory and financial risks.',
+          'В рамках комплексного развития публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ) с целью снижения правовых и финансовых рисков компании.',
+          'Adapted shared technical solutions across public-facing landing pages to support applicable personal data protection requirements and mitigate regulatory and financial risks.',
         ),
         achievement(
           'crm-trends-landing',

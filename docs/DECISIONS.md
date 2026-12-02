@@ -12,10 +12,10 @@
 
 ## Content stabilization and development governance (2026-12-01)
 
-- Classify this iteration as Sensitive because it changes public commercial case-study content and confidentiality controls. Keep implementation isolated on `chore/portfolio-content-governance`; push, PR, merge, and deployment remain separately owner-gated.
+- Classify this iteration as Sensitive because it changes public commercial case-study content and confidentiality controls. Keep implementation isolated on `chore/portfolio-content-governance`; first push requires explicit owner approval. PR and merge remain controlled stages, and merge approval may include the disclosed automatic GitHub Pages deployment that follows a successful `main` workflow.
 - Use `docs/DEVELOPMENT_CONSTITUTION.md` as the reusable policy for stability, Spec-Driven Development, branch isolation, reviewability, engineering ownership, privacy, verification, publication control, reversibility, evidence, and Lightweight/Standard/Sensitive process levels.
 - Require a Pre-Push Security & Confidentiality Review of the complete base diff, all new commits and intermediate versions, messages, proposed PR text, and generated public artifacts. Sensitive changes require preliminary analysis plus a proposed independent second review before the first push.
-- Keep the three MTS landing-page achievements independent: the AI-assisted event landing page, reliability work on an existing service, and adaptation of shared solutions to personal-data requirements. The reliability case publishes only generalized implementation detail and reported post-release observation.
+- Keep the three MTS landing-page achievements independent: the AI-assisted event landing page, reliability work on an existing service, and adaptation of shared solutions to personal-data requirements. The reliability case publishes only generalized implementation detail, an owner-confirmed and explicitly attributed post-release observation, and the owner's successful control check. Treat possible product identification from combined public facts as an owner-accepted residual risk; do not add links between named products and operational circumstances.
 - Use the owner-confirmed FRUCT period `2015-10`–`2016-12` with exact month precision. Continue deriving resume, Evolution, clipboard export, metadata, and PDF content from canonical typed records.
 
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
@@ -87,7 +87,7 @@
 - Audited the shared typed source, SSR routes, project and case records, clipboard exports, print CSS, PDF generation and tests. RU and EN use the same localized records; the source already had equivalent current experience and current Pantry, Magic Ball and brnchly descriptions. The reported live date mismatch is not present in source: both locales derive `profile.updated` and PDF filenames from one value, so an older EN date indicates a stale deployed artifact rather than a second locale record.
 - Expanded the bilingual About copy and MTS Web Services experience with owner-approved AI-first Engineering and Spec-Driven Development practices. Wording keeps the Senior Software Engineer positioning, retains human ownership of architecture and quality, and makes no company-wide adoption, autonomy, cost or delivery-speed claim.
 - Added a compact Engineering Practices group. It contains only practices approved for publication; learning topics such as RAG, MCP, LangChain and vector databases are not presented as résumé competencies.
-- QA Flow remains unpublished. The repository confirms Playwright usage and educational AI-agent material, but does not confirm the commercial workflow's implemented scope, production status, automated test generation or repair behavior. Revisit only with publication-safe implementation evidence.
+- QA Flow remains unpublished. The repository confirms Playwright usage and educational AI-agent material, but does not confirm the commercial workflow's implemented scope, production status, automated test generation or repair behavior. Revisit only with implementation evidence reviewed under the project's publication process.
 - Updated the canonical content date to `2026-11-13`; both locale pages and generated PDF filenames continue to derive from that single field.
 
 ## Versioned pre-push validation (2026-11-13)

@@ -125,8 +125,8 @@ export const cases = caseSchema.array().parse([
         en: 'Introduced request rate limiting as an additional safeguard for the public API.',
       },
       broaderContext: {
-        ru: 'В рамках комплексного развития публичных веб-сервисов адаптировал общие технические решения к применимым требованиям законодательства о персональных данных, способствуя снижению правовых и финансовых рисков компании.',
-        en: 'As part of the broader development of public-facing web services, I adapted shared technical solutions to support applicable personal data protection requirements, helping mitigate regulatory and financial risks.',
+        ru: 'В рамках комплексного развития линейки публичных лендингов адаптировал общие технические решения к требованиям законодательства о персональных данных (152-ФЗ) с целью снижения правовых и финансовых рисков компании.',
+        en: 'As part of the broader development of a public-facing landing-page product line, I adapted shared technical solutions to support applicable personal data protection requirements and mitigate regulatory and financial risks.',
       },
       results: {
         ru: 'Повысил надёжность интеграций и качество обрабатываемых данных, снизив риск избыточной операционной нагрузки на бизнес-подразделения.\n\nПо результатам наблюдения после выпуска изменений бизнес-подразделение отметило отсутствие ранее регулярно поступавших некорректных заявок. Штатная обработка корректных заявок сохранена, работоспособность сервиса дополнительно подтверждена контрольным тестированием.',
