@@ -138,7 +138,7 @@ type Project = {
 
 ### FRUCT Laboratory — 2015 to 2016
 
-Public employer label: «Лаборатория FRUCT, Ярославский государственный университет им. П. Г. Демидова» / “FRUCT Laboratory, P. G. Demidov Yaroslavl State University”. Role: «Разработчик ПО (внештатная почасовая работа)» / “Software Developer (part-time, hourly paid contractor)”. Internally retain approximate dates `2015-07`–`2016-12` with `datePrecision: 'approximate'`; publicly show only `2015–2016`.
+Public employer label: «Лаборатория FRUCT, Ярославский государственный университет им. П. Г. Демидова» / “FRUCT Laboratory, P. G. Demidov Yaroslavl State University”. Role: «Разработчик ПО (внештатная почасовая работа)» / “Software Developer (part-time, hourly paid contractor)”. Retain the owner-confirmed dates `2015-10`–`2016-12` with `datePrecision: 'exact'`; publicly render October 2015–December 2016 in the active locale.
 
 - Paid university-laboratory work on software for LED information displays.
 - Independently developed the specific software used to control information displays for a glass factory in Gus-Khrustalny, and contributed to petrol-station and sports-display solutions. The independent contribution applies to that specific software, not to the entire system or hardware.
@@ -160,7 +160,7 @@ Role: Interface Developer / Разработчик интерфейсов. React
 
 - Product work on cart, checkout and address management UX, including user address management panels.
 - Participated in emergence and evolution of microfrontend architecture. Do not claim sole architect.
-- Participated in Memcached address-data caching optimization: noticeable reduction in address service load, positive but modest effect on frontend page-render metrics. **Do not publish remembered 10–15% as fact**, nor invent LCP/FCP/CLS.
+- Participated in Memcached address-data caching optimization: noticeable reduction in address service load, positive but modest effect on frontend page-render metrics. Do not publish an unsupported numerical estimate or invent LCP/FCP/CLS.
 - Frontend map preloading to improve responsiveness of address flows; no fabricated performance delta.
 - Participated in numerous A/B tests, independently conducted an experiment on faster address-button interaction. **Outcome unknown; do not claim positive result.**
 - Aviation delivery experiment: UI offered faster/more expensive versus slower/cheaper options; launched spring 2022; project did not succeed commercially due to external circumstances. **Do not claim commercial success or independently verify the cause from memory.** Describe neutrally if published, without blaming a named partner absent verified public evidence.

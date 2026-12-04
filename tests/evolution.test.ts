@@ -42,10 +42,10 @@ describe('Evolution stage adapter', () => {
     const en = getEvolutionStages('en').find(({ id }) => id === 'mts-web-services');
 
     expect(ru?.highlights.join(' ')).toMatch(
-      /технический долг.*всех публичных лендингов.*новый лендинг/is,
+      /публичного веб-сервиса.*комплексного развития публичных лендингов.*новый лендинг/is,
     );
     expect(en?.highlights.join(' ')).toMatch(
-      /technical debt.*all public-facing landing pages.*new event landing page/is,
+      /public-facing web service.*shared technical solutions across public-facing landing pages.*new event landing page/is,
     );
     expect(ru?.capabilities).toContain('Регуляторные требования');
     expect(en?.capabilities).toContain('Regulatory compliance');

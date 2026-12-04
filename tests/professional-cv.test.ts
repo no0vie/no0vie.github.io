@@ -96,11 +96,13 @@ describe('professional CV projection', () => {
       const text = mts?.achievements.map((achievement) => achievement.text[locale]).join(' ');
       expect(text).toMatch(
         locale === 'ru'
-          ? /существующего публичного лендинга/
-          : /existing public-facing landing page/,
+          ? /существующего публичного веб-сервиса/
+          : /existing public-facing web service/,
       );
       expect(text).toMatch(
-        locale === 'ru' ? /всех публичных лендингов/ : /all public-facing landing pages/,
+        locale === 'ru'
+          ? /комплексного развития публичных лендингов/
+          : /shared technical solutions across public-facing landing pages/,
       );
       expect(text).toMatch(
         locale === 'ru' ? /новый лендинг.*один вечер/ : /new event landing page.*single evening/,

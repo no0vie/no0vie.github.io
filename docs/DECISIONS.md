@@ -5,6 +5,19 @@
 - Canonical career content lives in `src/content/`; documentation and tests must not retain rejected drafts or private editorial context.
 - Test approved public wording and behavior without quoting unpublished alternatives. Keep publication approval scoped to each independent achievement.
 
+## Release-readiness validation scope (2026-12-01)
+
+- Keep repository-local linked worktrees under `.worktrees/` outside the root ESLint traversal: each is an independent checkout and must be validated in its own worktree and dependency context. Do not exclude production sources, tests, or the root `examples/` path from the current repository's lint scope.
+- Preserve `eslint .` as the single root lint entry point and add only the narrow `.worktrees/**` ignore. This restores local/CI parity without disabling rules, editing historical examples, or changing CI jobs.
+
+## Content stabilization and development governance (2026-12-01)
+
+- Classify this iteration as Sensitive because it changes public commercial case-study content and confidentiality controls. Keep implementation isolated on `chore/portfolio-content-governance`; first push requires explicit owner approval. PR and merge remain controlled stages, and merge approval may include the disclosed automatic GitHub Pages deployment that follows a successful `main` workflow.
+- Use `docs/DEVELOPMENT_CONSTITUTION.md` as the reusable policy for stability, Spec-Driven Development, branch isolation, reviewability, engineering ownership, privacy, verification, publication control, reversibility, evidence, and Lightweight/Standard/Sensitive process levels.
+- Require a Pre-Push Security & Confidentiality Review of the complete base diff, all new commits and intermediate versions, messages, proposed PR text, and generated public artifacts. Sensitive changes require preliminary analysis plus a proposed independent second review before the first push.
+- Keep the three MTS landing-page achievements independent: the AI-assisted event landing page, reliability work on an existing service, and adaptation of shared solutions to personal-data requirements. The reliability case publishes only generalized implementation detail, an owner-confirmed and explicitly attributed post-release observation, and the owner's successful control check. Treat possible product identification from combined public facts as an owner-accepted residual risk; do not add links between named products and operational circumstances.
+- Use the owner-confirmed FRUCT period `2015-10`–`2016-12` with exact month precision. Continue deriving resume, Evolution, clipboard export, metadata, and PDF content from canonical typed records.
+
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
 - Keep menu state local to `App`; reset it with one cleaned-up `resize` listener when the viewport crosses above the existing 760 px CSS breakpoint. Do not persist or globalize this transient UI state.
@@ -74,7 +87,7 @@
 - Audited the shared typed source, SSR routes, project and case records, clipboard exports, print CSS, PDF generation and tests. RU and EN use the same localized records; the source already had equivalent current experience and current Pantry, Magic Ball and brnchly descriptions. The reported live date mismatch is not present in source: both locales derive `profile.updated` and PDF filenames from one value, so an older EN date indicates a stale deployed artifact rather than a second locale record.
 - Expanded the bilingual About copy and MTS Web Services experience with owner-approved AI-first Engineering and Spec-Driven Development practices. Wording keeps the Senior Software Engineer positioning, retains human ownership of architecture and quality, and makes no company-wide adoption, autonomy, cost or delivery-speed claim.
 - Added a compact Engineering Practices group. It contains only practices approved for publication; learning topics such as RAG, MCP, LangChain and vector databases are not presented as résumé competencies.
-- QA Flow remains unpublished. The repository confirms Playwright usage and educational AI-agent material, but does not confirm the commercial workflow's implemented scope, production status, automated test generation or repair behavior. Revisit only with publication-safe implementation evidence.
+- QA Flow remains unpublished. The repository confirms Playwright usage and educational AI-agent material, but does not confirm the commercial workflow's implemented scope, production status, automated test generation or repair behavior. Revisit only with implementation evidence reviewed under the project's publication process.
 - Updated the canonical content date to `2026-11-13`; both locale pages and generated PDF filenames continue to derive from that single field.
 
 ## Versioned pre-push validation (2026-11-13)
@@ -170,7 +183,7 @@
 
 ## Portfolio update v4 (2026-10-22)
 
-- Added FRUCT as paid hourly external software-development experience with approximate internal dates (`2015-07`–`2016-12`) and public year-only rendering. It precedes Tensor and includes no invented tracker, customer, scale or commercial outcome.
+- Historical baseline: FRUCT was initially recorded with approximate internal dates and public year-only rendering. The owner-confirmed `2015-10`–`2016-12` exact period and localized month rendering supersede that baseline as of 2026-12-01. It precedes Tensor and includes no invented tracker, customer, scale or commercial outcome.
 - Added Tensor scholarship/Tic-Tac-Toe as a typed non-employment milestone. The URL `https://github.com/no0vie/tic-tac-toe` was verified through the public GitHub API and README; the milestone does not affect experience duration or top highlights.
 - Public positioning is now `Senior Software Engineer (Frontend-focused)` with a restrained Russian equivalent, per v4. Official historical job titles remain unchanged.
 - Availability now has `available | selective | unavailable | unknown`, `updatedAt`, `source` and optional `verifiedAt`; the current owner-approved manual value is emitted to `/availability.json` and reused by HTML/PDF.

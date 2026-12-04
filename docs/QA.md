@@ -1,5 +1,34 @@
 # QA evidence and open checks
 
+## Final review resolution and release readiness (2026-12-02)
+
+- The owner confirmed the attributed post-release business observation, continued valid-submission processing and the successful control check in the public-service reliability case. No quantity, absolute guarantee or unsupported observation period was added.
+- Regulatory work remains a distinct achievement scoped to shared solutions for the public landing-page product line. RU/EN resume and case wording now describe risk mitigation as the purpose of the work rather than a measured outcome.
+- The campaign-wizard highlight preserves the approved cross-implementation comparison and post-testing scope. The commercial outcome is explicitly attributed to management rather than presented as independently measured.
+- The independent review's documentation findings were resolved: categorical `publication-safe` labels were removed, publication-stage approvals now support disclosed automatic deployment, the focused RED record states 4 failed and 43 passed, and the career-update skill uses the owner-confirmed exact FRUCT period.
+- `npm run validate` passed as one command after allowing Chromium to use required local macOS IPC: formatting, whole-current-worktree ESLint, strict typecheck, 139/139 unit tests, production build and 75/75 Playwright tests. `git diff --check` is a separate final gate.
+- Generated RU/EN resume and reliability-case HTML contain the approved canonical wording and no superseded variants or source maps. Both PDFs were text- and link-checked and rendered page by page for visual review: RU has 3 non-empty pages and EN has 2, each has 11 links without loopback targets, and no clipping, unreadable wrapping, blank pages, replacement glyphs or Cyrillic defects were found.
+- Potential identification of a commercial product from combined public facts remains an owner-accepted residual risk for the publication decision. The review does not establish legal compliance with an NDA.
+
+## Release readiness — validation scope and PDF review (2026-12-01)
+
+- Root cause: `npm run lint` invokes `eslint .`, and the root flat configuration did not ignore repository-local linked worktrees. All 358 current errors came from `.worktrees/public-service-reliability/`, an independent working copy with its own dependency/configuration state. The current local `examples/` directory contains only an untracked `.DS_Store` and produced zero lint errors; it remains in ESLint scope.
+- Added only `.worktrees/**` to the root ESLint ignore list. Production sources, maintained scripts, tests, E2E, configuration, and any future `examples/` source files remain covered. No lint rule was disabled, no historical material was reformatted, and no worktree was removed.
+- `npm run validate` passed as one command: format check, whole-current-worktree ESLint, strict typecheck, 139/139 unit tests, production build with both mandatory PDFs, and 75/75 Playwright tests. Build retained the existing non-fatal Zod annotation and large-chunk warnings.
+- Both generated PDFs were opened with macOS PDFKit, text-extracted, link-inspected, rendered page by page to temporary PNGs, and visually reviewed. RU has 3 non-empty pages and EN has 2; no clipping, unreadable wrapping, blank pages, replacement glyphs, or Cyrillic defects were found. FRUCT renders October 2015–December 2016 in both locales, and the current commercial experience matches the approved canonical content.
+- Each PDF contains 11 valid link annotations. No loopback links were found; owner-approved mail/contact links, verified experience links, and locale-correct portfolio/project links are present. Structural build checks and E2E PDF download/print checks also passed. External availability remains point-in-time and was not revalidated over the network.
+
+## Historical content-stabilization checkpoint — superseded (2026-12-01)
+
+This section preserves the initial checkpoint. Its lint blockage and PDF-tool limitations were resolved by the release-readiness checks above; they are not the current status.
+
+- Classified as Sensitive. Work is isolated on `chore/portfolio-content-governance` from base `2ef4443293728b5723882b417e9383d7c7e0afe0`; PR #14 was confirmed merged through the GitHub API before implementation. No push, PR, merge, or deployment was performed.
+- TDD evidence: 47 focused content, clipboard, Evolution, and professional-CV checks were run against the previous wording/date baseline: 4 failed and 43 passed. All 47 passed after the canonical updates. Final unit suite passed 139/139. Targeted ESLint for all changed TypeScript and E2E files passed; strict typecheck passed; editor diagnostics reported no errors or warnings.
+- Production build passed and generated static RU/EN pages, metadata, and both mandatory dated PDFs. Generated files are valid PDF 1.4 documents: EN is 2 pages (340 KiB) and RU is 3 pages (366 KiB). The full Playwright suite passed 75/75, including both localized reliability-case deep links, no-JavaScript content, accessibility, clipboard, PDF downloads, navigation, responsive layouts, and language switching.
+- `npm run format:check` passed. The complete `npm run validate` remains blocked at whole-worktree lint by 358 pre-existing errors under unrelated `examples/` and `.worktrees/` content; tests were not weakened and those areas were not modified. Remaining pipeline stages were run separately as described above.
+- Generated public HTML was checked for the removed risk-prone wording and unsupported absolute/quantitative claims; no matches were found. The final source/documentation diff was reviewed for credentials, personal data additions, internal infrastructure, commercial code, unsupported metrics, excessive security detail, and legal overstatement. Existing owner-approved contacts were unchanged.
+- Independent PDF text extraction and page-by-page visual inspection were unavailable because `pdfinfo` and `pdftotext` are not installed and no separate PDF rendering tool was available. Build structural validation, HTTP/download checks, MIME/signature checks, and browser print checks passed, but they do not replace human visual review.
+
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
 - Baseline before implementation: formatting, typecheck, 136/136 unit tests, production build and 62/62 E2E passed. Whole-worktree lint failed on 41 pre-existing errors in the untouched, untracked `examples/` working set.

@@ -25,7 +25,7 @@ Use when the owner requests adding or revising an achievement, job, project, tec
 
 - MTS wizard: first release supported SMS/MMS/Email; adding a channel or replacing a form typically took 1–2 working days including post-test fixes. The approved public comparison is **1–2 working days including post-test fixes versus approximately a two-week sprint in an existing implementation of similar functionality**. Explicitly connect this outcome to the extensible architecture; do not omit the comparison in highlights, case studies, resume or PDF. It is an approximate cross-implementation comparison, not a controlled benchmark. Never claim proven 5–10x acceleration.
 - MTS contracts/ROI: confidential; omit payback numbers and first-contract comparisons.
-- Yandex Memcached: reduced address-service load and modestly improved rendering; 10–15% is an uncertain recollection and must not be published as a measured result. Do not invent Web Vitals names.
+- Yandex Memcached: reduced address-service load and modestly improved rendering; an unsupported remembered percentage must not be published as a measured result. Do not invent Web Vitals names.
 - Yandex aviation delivery: experimental product; do not portray as a commercial success or assign blame to a partner without verified public evidence.
 - AI/Playwright skills: verify implemented vs planned and individual vs team adoption before claiming impact.
 
@@ -40,7 +40,7 @@ Use when the owner requests adding or revising an achievement, job, project, tec
 ## Employment and milestone handling
 
 - For every new employment record, capture the verified employment type, localized employer/role/overview/achievements, `start`/`end`, explicit `datePrecision`, technologies and case links. Keep reverse-chronological resume sorting correct and chronological Evolution sorting correct.
-- FRUCT: paid hourly external software developer, publicly 2015–2016 (approx. July 2015–December 2016); precedes Tensor January 2017. Preserve `datePrecision: 'approximate'`; do not guess the task tracker name.
+- FRUCT: paid hourly external software developer, publicly October 2015–December 2016 / октябрь 2015 — декабрь 2016; precedes Tensor January 2017. Preserve the owner-confirmed `2015-10`–`2016-12` dates with `datePrecision: 'exact'`; do not guess the task tracker name.
 - Store scholarships, interviews and early projects as typed `careerMilestone` records, not employment or core senior achievements. Milestones must not increase experience duration. Verify repository ownership and content before adding a URL.
 - After any employment edit, reconcile both RU/EN locales, resume HTML/no-JS output, clipboard/export text, case studies, structured metadata, both PDFs and Evolution (including its disabled fallback).
 - For the MTS cascade wizard, use the approved exact RU/EN wording in `SPEC.md` §7. Update the canonical record rather than adding another variant; never drop the architecture → easier extension → 1–2 days versus approximately a two-week comparable existing implementation chain.
