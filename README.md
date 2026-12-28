@@ -29,6 +29,8 @@ npm run test:e2e
 
 The shared sticky header exposes localized Preparation and Notes links alongside Resume and Projects; the evolving sections carry neutral `BETA` labels, and Evolution remains a circular icon-only control at every breakpoint. On mobile, the locale switch remains visible beside an accessible icon-only menu toggle, while navigation and the theme control stay in the collapsed panel. Learning materials remain separate from the résumé body and PDF.
 
+On RU/EN resume routes only, the section navigation stays after Hero initially, becomes sticky below the measured global header, and uses ScrollSpy for About, Experience, Selected case studies, Projects, Technologies and Education. The resume also has one floating Contact launcher; the About button opens the same non-modal panel. The single Email contact uses the owner-confirmed recipient `eugene.malin765@gmail.com`, with localized mailto templates and a clipboard fallback. Telegram, WhatsApp QR and GitHub URLs are sourced from the approved profile data. The launcher is excluded from print and is not rendered on internal pages.
+
 ## Static output and PDF
 
 - `dist/ru/index.html`, `dist/en/index.html`: complete resumes without JavaScript.

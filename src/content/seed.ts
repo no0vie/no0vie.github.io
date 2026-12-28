@@ -51,7 +51,7 @@ export const seedContent = {
     ),
     github: 'https://github.com/no0vie',
     contacts: {
-      emails: ['eugene.malin765@gmail.com', 'evgeniys-nov@yandex.ru'],
+      email: 'eugene.malin765@gmail.com',
       telegram: 'https://t.me/no_0vie',
       whatsapp: 'https://wa.me/qr/XFZZQSNXJCSBL1',
     },
