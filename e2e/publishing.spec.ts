@@ -292,21 +292,17 @@ test('published internal links and SEO assets exist', async ({ page, request }) 
     'content',
     'summary_large_image',
   );
-  await expect(page.locator('#contacts').getByRole('link', { name: 'Gmail' })).toHaveAttribute(
+  await page.locator('.contact-launcher-button').click();
+  await expect(page.locator('.contact-panel').getByRole('link', { name: 'Email' })).toHaveAttribute(
     'href',
-    'mailto:eugene.malin765@gmail.com',
+    /^mailto:eugene\.malin765@gmail\.com\?/,
   );
   await expect(
-    page.locator('#contacts').getByRole('link', { name: 'Yandex Mail' }),
-  ).toHaveAttribute('href', 'mailto:evgeniys-nov@yandex.ru');
-  await expect(page.locator('#contacts').getByRole('link', { name: 'Telegram' })).toHaveAttribute(
-    'href',
-    'https://t.me/no_0vie',
-  );
-  await expect(page.getByRole('link', { name: 'WhatsApp' }).first()).toHaveAttribute(
-    'href',
-    'https://wa.me/qr/XFZZQSNXJCSBL1',
-  );
+    page.locator('.contact-panel').getByRole('link', { name: 'Telegram' }),
+  ).toHaveAttribute('href', 'https://t.me/no_0vie');
+  await expect(
+    page.locator('.contact-panel').getByRole('link', { name: 'WhatsApp' }),
+  ).toHaveAttribute('href', 'https://wa.me/qr/XFZZQSNXJCSBL1');
   await expect(page.locator('.availability-status')).toHaveText(/Open to opportunities/);
   const availability: unknown = JSON.parse(await (await request.get('availability.json')).text());
   expect(availability).toEqual({
@@ -339,7 +335,8 @@ test('profile keeps the legacy contact anchor and falls back to localized initia
 
   await expect(page.locator('#contacts')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Portrait of Eugene Novikov' })).toHaveText('EN');
-  await expect(page.locator('.contact-chip')).toHaveCount(5);
+  await expect(page.locator('.about-contact-button')).toHaveCount(1);
+  await expect(page.locator('.contact-launcher')).toHaveCount(1);
 });
 
 test('root defaults to Russian and honors explicit saved English', async ({ page }) => {

@@ -17,8 +17,7 @@ function period(item: CareerItem, locale: Locale): string {
 export function ProfessionalCv({ locale, siteUrl }: { locale: Locale; siteUrl?: string }) {
   const cv = createProfessionalCv(locale, siteUrl);
   const contacts = [
-    { href: `mailto:${cv.profile.contacts.emails[0]}`, label: cv.profile.contacts.emails[0] },
-    { href: `mailto:${cv.profile.contacts.emails[1]}`, label: cv.profile.contacts.emails[1] },
+    { href: `mailto:${cv.profile.contacts.email}`, label: cv.profile.contacts.email },
     { href: cv.profile.contacts.telegram, label: cv.profile.contacts.telegram },
     { href: cv.profile.contacts.whatsapp, label: cv.profile.contacts.whatsapp },
     { href: cv.profile.github, label: cv.profile.github },

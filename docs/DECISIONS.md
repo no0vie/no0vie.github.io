@@ -1,5 +1,13 @@
 # Decisions and phase log
 
+## Resume navigation and contact experience (2026-12-26)
+
+- Resume-only section navigation remains after Hero in the document flow and becomes sticky at the measured global-header height. A `ResizeObserver` publishes `--site-header-height`; no duplicate hard-coded header height is used.
+- ScrollSpy updates only the active visual state and never writes browser history. The existing six section IDs/order remain canonical; the Highlights block remains intentionally unlisted.
+- The global header receives a non-interactive, opaque pseudo-element above its border to cover elastic overscroll without changing layout or disabling overscroll. The layer includes the top safe-area inset and remains below the header stacking context.
+- `ContactLauncher` is a single resume-route instance. The About button opens that instance rather than mounting a second panel. Contact links use the existing approved Telegram, WhatsApp QR and GitHub URLs, and the single Email link uses the one owner-confirmed recipient `eugene.malin765@gmail.com` with locale-specific templates.
+- No analytics service exists in the project, so no new analytics integration was added. Clipboard failure is reported only after the operation fails; the panel is non-modal and does not lock scrolling.
+
 ## Career publication policy
 
 - Canonical career content lives in `src/content/`; documentation and tests must not retain rejected drafts or private editorial context.

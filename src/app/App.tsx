@@ -1,4 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from 'react';
 import {
   availability,
   experience,
@@ -15,6 +23,7 @@ import { copy } from './copy';
 import { basePath, localePath, pageKind, pdfFileName, pdfPath } from './routes';
 import { CopyButton } from './copy-tools';
 import { formatAboutForClipboard, formatExperienceForClipboard } from './resume-text';
+import { approvedContactEmail, buildContactLinks, type ContactLink } from './contact';
 import { EvolutionPage } from './EvolutionPage';
 import { NotesPage } from './NotesPage';
 import { BrandMark } from './BrandMark';
@@ -169,55 +178,156 @@ function ContactIcon({ service }: { service: 'email' | 'telegram' | 'whatsapp' |
   );
 }
 
-function ContactLinks({ locale }: { locale: Locale }) {
-  const links = [
-    {
-      label: 'Gmail',
-      href: `mailto:${profile.contacts.emails[0]}`,
-      printValue: profile.contacts.emails[0],
-      icon: 'email',
-    },
-    {
-      label: locale === 'ru' ? 'Яндекс Почта' : 'Yandex Mail',
-      href: `mailto:${profile.contacts.emails[1]}`,
-      printValue: profile.contacts.emails[1],
-      icon: 'email',
-    },
-    {
-      label: 'Telegram',
-      href: profile.contacts.telegram,
-      printValue: undefined,
-      icon: 'telegram',
-    },
-    {
-      label: 'WhatsApp',
-      href: profile.contacts.whatsapp,
-      printValue: undefined,
-      icon: 'whatsapp',
-    },
-    { label: 'GitHub', href: profile.github, printValue: undefined, icon: 'github' },
-  ] as const;
+export interface ContactLauncherHandle {
+  open: (opener?: HTMLElement) => void;
+  close: () => void;
+}
 
+const ContactLauncher = forwardRef(function ContactLauncher(
+  { locale }: { locale: Locale },
+  ref: Ref<ContactLauncherHandle>,
+) {
+  const [open, setOpen] = useState(false);
+  const [restoreTarget, setRestoreTarget] = useState<HTMLElement | null>(null);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement>(null);
+  const links = buildContactLinks(locale);
+  const t = copy[locale];
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      open: (opener) => {
+        const target = opener ?? launcherRef.current;
+        openerRef.current = target;
+        setRestoreTarget(target);
+        setOpen(true);
+      },
+      close: () => setOpen(false),
+    }),
+    [],
+  );
+
+  const closeAndRestoreFocus = useCallback(() => {
+    const opener = openerRef.current ?? restoreTarget ?? launcherRef.current;
+    setOpen(false);
+    window.setTimeout(() => opener?.focus(), 0);
+  }, [restoreTarget]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      closeAndRestoreFocus();
+    };
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (
+        !panelRef.current?.contains(event.target as Node) &&
+        !launcherRef.current?.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('pointerdown', closeOnOutsidePointer);
+    };
+  }, [closeAndRestoreFocus, open]);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(approvedContactEmail);
+      setCopyState('copied');
+    } catch {
+      setCopyState('failed');
+    }
+  }
+
+  return (
+    <div className="contact-launcher">
+      <section
+        ref={panelRef}
+        className="contact-panel"
+        id="contact-panel"
+        aria-labelledby="contact-panel-title"
+        hidden={!open}
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          closeAndRestoreFocus();
+        }}
+      >
+        <h2 id="contact-panel-title">{locale === 'ru' ? 'Связаться со мной' : 'Contact me'}</h2>
+        <ul>
+          {links.map((link: ContactLink) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <ContactIcon service={link.channel === 'email' ? 'email' : link.channel} />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button className="contact-copy" type="button" onClick={() => void copyEmail()}>
+          {copyState === 'copied'
+            ? t.copied
+            : copyState === 'failed'
+              ? t.copyFailed
+              : `${t.copy}: ${approvedContactEmail}`}
+        </button>
+      </section>
+      <button
+        ref={launcherRef}
+        className="contact-launcher-button"
+        type="button"
+        aria-expanded={open}
+        aria-controls="contact-panel"
+        aria-label={locale === 'ru' ? 'Связаться со мной' : 'Contact me'}
+        onClick={() => {
+          if (open) {
+            setOpen(false);
+            return;
+          }
+          openerRef.current = launcherRef.current;
+          setRestoreTarget(launcherRef.current);
+          setOpen(true);
+        }}
+      >
+        <ContactIcon service="email" />
+        <span>{locale === 'ru' ? 'Связаться' : 'Contact'}</span>
+      </button>
+    </div>
+  );
+});
+
+function AboutContactButton({
+  locale,
+  onOpen,
+}: {
+  locale: Locale;
+  onOpen: (opener: HTMLElement) => void;
+}) {
   return (
     <div className="profile-contacts" id="contacts" aria-labelledby="contacts-title">
       <h3 id="contacts-title" className="visually-hidden">
         {copy[locale].contact}
       </h3>
-      <ul className="contact-chips">
-        {links.map((link) => (
-          <li key={link.label}>
-            <a
-              className="contact-chip"
-              href={link.href}
-              data-print-value={link.printValue}
-              rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
-            >
-              <ContactIcon service={link.icon} />
-              <span>{link.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <button
+        className="about-contact-button"
+        type="button"
+        onClick={(event) => onOpen(event.currentTarget)}
+      >
+        <ContactIcon service="email" />
+        {locale === 'ru' ? 'Связаться со мной' : 'Contact me'}
+      </button>
     </div>
   );
 }
@@ -379,6 +489,9 @@ export function App({
   const otherLocale = locale === 'ru' ? 'en' : 'ru';
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const contactLauncherRef = useRef<ContactLauncherHandle>(null);
+  const [activeSection, setActiveSection] = useState('about');
   const [copyMode, setCopyMode] = useState(false);
   const languageHref =
     kind === 'notes' || kind === 'note'
@@ -411,6 +524,54 @@ export function App({
   }, [menuOpen]);
 
   useEffect(() => {
+    if (kind !== 'resume') return undefined;
+    const updateHeaderHeight = () => {
+      const height = headerRef.current?.getBoundingClientRect().height ?? 0;
+      document.documentElement.style.setProperty('--site-header-height', `${height}px`);
+    };
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    if (headerRef.current) observer.observe(headerRef.current);
+    window.addEventListener('resize', updateHeaderHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateHeaderHeight);
+    };
+  }, [kind]);
+
+  useEffect(() => {
+    if (kind !== 'resume') return undefined;
+    const sectionIds = ['about', 'experience', 'cases', 'projects', 'skills', 'education'] as const;
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
+      const navigation = document.querySelector<HTMLElement>('.section-navigation');
+      const threshold = headerHeight + (navigation?.getBoundingClientRect().height ?? 0) + 12;
+      let current: (typeof sectionIds)[number] = sectionIds[0];
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= threshold) current = id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sectionIds[sectionIds.length - 1];
+      }
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+    updateActiveSection();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [kind]);
+
+  useEffect(() => {
     if (kind === 'evolution')
       void import('./evolution').then(({ enhanceEvolution }) => enhanceEvolution());
     if (kind === 'notes' || kind === 'note') {
@@ -428,7 +589,7 @@ export function App({
       <a className="skip-link" href="#main">
         {t.skip}
       </a>
-      <header className="site-header">
+      <header ref={headerRef} className="site-header">
         <div className="header-inner">
           <a className="wordmark" href={localePath(locale)}>
             <BrandMark />
@@ -518,7 +679,10 @@ export function App({
             aria-expanded={menuOpen}
             aria-controls="site-navigation"
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setMenuOpen((open) => !open);
+              contactLauncherRef.current?.close();
+            }}
           >
             <MenuIcon open={menuOpen} />
           </button>
@@ -559,7 +723,12 @@ export function App({
             <nav className="section-navigation" aria-label={t.resume}>
               {(['about', 'experience', 'cases', 'projects', 'skills', 'education'] as const).map(
                 (section) => (
-                  <a key={section} href={`#${section}`}>
+                  <a
+                    key={section}
+                    href={`#${section}`}
+                    aria-current={activeSection === section ? 'location' : undefined}
+                    onClick={() => setActiveSection(section)}
+                  >
                     {t[section]}
                   </a>
                 ),
@@ -582,7 +751,10 @@ export function App({
                     />
                   )}
                 </div>
-                <ContactLinks locale={locale} />
+                <AboutContactButton
+                  locale={locale}
+                  onOpen={(opener) => contactLauncherRef.current?.open(opener)}
+                />
               </div>
             </section>
             <section className="highlights-section" aria-labelledby="highlights-title">
@@ -787,6 +959,7 @@ export function App({
           </section>
         )}
       </main>
+      {kind === 'resume' && <ContactLauncher ref={contactLauncherRef} locale={locale} />}
       <footer className="site-footer">
         <div>
           <span>{profile.name[locale]} · </span>

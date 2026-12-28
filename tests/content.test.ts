@@ -116,7 +116,7 @@ describe('approved bilingual content', () => {
 
   it('allows only explicitly approved public contacts and profile links', () => {
     expect(profile.contacts).toEqual({
-      emails: ['eugene.malin765@gmail.com', 'evgeniys-nov@yandex.ru'],
+      email: 'eugene.malin765@gmail.com',
       telegram: 'https://t.me/no_0vie',
       whatsapp: 'https://wa.me/qr/XFZZQSNXJCSBL1',
     });
@@ -132,7 +132,7 @@ describe('approved bilingual content', () => {
     expect(
       profileSchema.safeParse({
         ...profile,
-        contacts: { ...profile.contacts, emails: ['private@example.com'] },
+        contacts: { ...profile.contacts, email: 'private@example.com' },
       }).success,
     ).toBe(false);
     expect(

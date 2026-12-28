@@ -18,7 +18,7 @@ export const dateSchema = z
 
 export const contactSchema = z
   .object({
-    emails: z.tuple([z.literal('eugene.malin765@gmail.com'), z.literal('evgeniys-nov@yandex.ru')]),
+    email: z.literal('eugene.malin765@gmail.com'),
     telegram: z.literal('https://t.me/no_0vie'),
     whatsapp: z.literal('https://wa.me/qr/XFZZQSNXJCSBL1'),
   })

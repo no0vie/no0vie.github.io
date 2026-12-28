@@ -80,6 +80,7 @@ for (const locale of ['ru', 'en'] as const) {
 test('mobile menu closes after navigation and breakpoint transitions', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('en');
+  await page.waitForLoadState('networkidle');
 
   const toggle = page.getByRole('button', { name: 'Open menu' });
   await toggle.click();
@@ -195,6 +196,86 @@ test('header remains pinned after the page title leaves the viewport', async ({ 
   expect(
     await page.locator('.site-header').evaluate((header) => header.getBoundingClientRect().top),
   ).toBe(0);
+});
+
+test('H2-T01/T02/T06: resume section navigation stays after Hero, sticks under header, and updates ScrollSpy', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await page.goto('en');
+  const sectionNavigation = page.locator('.section-navigation');
+  const hero = page.locator('.hero');
+  expect(await sectionNavigation.boundingBox()).not.toBeNull();
+  expect((await sectionNavigation.boundingBox())!.y).toBeGreaterThan((await hero.boundingBox())!.y);
+
+  await page.locator('#experience').scrollIntoViewIfNeeded();
+  await expect(
+    sectionNavigation.getByRole('link', { name: 'Experience', exact: true }),
+  ).toHaveAttribute('aria-current', 'location');
+  const headerBottom = await page
+    .locator('.site-header')
+    .evaluate((element) => element.getBoundingClientRect().bottom);
+  const navigationTop = await sectionNavigation.evaluate(
+    (element) => element.getBoundingClientRect().top,
+  );
+  expect(Math.abs(navigationTop - headerBottom)).toBeLessThanOrEqual(1);
+});
+
+test('H2-T08/T09/T10: hash navigation reveals headings and Back/Forward restore the hash', async ({
+  page,
+}) => {
+  await page.goto('en#education');
+  await expect(page.locator('#education-title')).toBeInViewport();
+  await page.locator('.section-navigation a[href="#projects"]').click();
+  await expect(page).toHaveURL(/#projects$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#education$/);
+});
+
+test('C1/C2: one contact panel is shared by launcher and About trigger, and closes on Escape', async ({
+  page,
+}) => {
+  await page.goto('ru');
+  await expect(page.locator('.contact-launcher')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Связаться со мной' })).toHaveCount(2);
+  await page.locator('.contact-launcher-button').click();
+  await expect(page.getByRole('heading', { name: 'Связаться со мной' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('heading', { name: 'Связаться со мной' })).toBeHidden();
+  await expect(page.locator('.contact-launcher-button')).toBeFocused();
+  const aboutContact = page.locator('.about-contact-button');
+  await aboutContact.click();
+  await expect(page.getByRole('heading', { name: 'Связаться со мной' })).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await expect(aboutContact).toBeFocused();
+});
+
+test('C1-T16/H2-T14: contact launcher and resume navigation are absent on inner pages', async ({
+  page,
+}) => {
+  await page.goto('en/projects');
+  await expect(page.locator('.contact-launcher')).toHaveCount(0);
+  await expect(page.locator('.section-navigation')).toHaveCount(0);
+});
+
+test('C1-T17: contact launcher is excluded from print', async ({ page }) => {
+  await page.goto('en');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.contact-launcher')).toBeHidden();
+});
+
+test('L1/C3: contact links use the approved Gmail recipient and safe external targets', async ({
+  page,
+}) => {
+  await page.goto('en');
+  await page.locator('.contact-launcher-button').click();
+  const links = page.locator('.contact-panel a');
+  await expect(links.nth(0)).toHaveAttribute('href', /^mailto:eugene\.malin765@gmail\.com\?/);
+  await expect(links.nth(1)).toHaveAttribute('href', 'https://t.me/no_0vie');
+  await expect(links.nth(2)).toHaveAttribute('href', 'https://wa.me/qr/XFZZQSNXJCSBL1');
+  await expect(links.nth(3)).toHaveAttribute('href', 'https://github.com/no0vie');
+  await expect(links.nth(1)).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
 test('rapid menu toggles keep icon, label and expanded state synchronized', async ({ page }) => {

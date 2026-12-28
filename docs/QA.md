@@ -29,6 +29,16 @@ This section preserves the initial checkpoint. Its lint blockage and PDF-tool li
 - Generated public HTML was checked for the removed risk-prone wording and unsupported absolute/quantitative claims; no matches were found. The final source/documentation diff was reviewed for credentials, personal data additions, internal infrastructure, commercial code, unsupported metrics, excessive security detail, and legal overstatement. Existing owner-approved contacts were unchanged.
 - Independent PDF text extraction and page-by-page visual inspection were unavailable because `pdfinfo` and `pdftotext` are not installed and no separate PDF rendering tool was available. Build structural validation, HTTP/download checks, MIME/signature checks, and browser print checks passed, but they do not replace human visual review.
 
+## Resume navigation and contact experience (2026-12-28)
+
+- TDD RED/GREEN: `tests/contact.test.ts` initially failed because the shared contact module did not exist; after implementation, all 3 focused contact tests passed.
+- `npx eslint src tests e2e --max-warnings=0` passed. `npm run typecheck` passed. `npm run build` passed and generated static pages plus both mandatory PDFs; non-fatal Zod annotation and chunk-size warnings remain.
+- Targeted `npx playwright test e2e/header-navigation.spec.ts` passed 17/17, including focus restoration to the About opener. The final full E2E run passed 81/81. Native Safari elastic overscroll was not verified; WebKit/Firefox matrix was not run in this increment.
+- `npm test` passed 142/142, `npm run format:check` passed, `npm run typecheck` passed, `npm run build` passed with both mandatory PDFs, and `npx eslint src tests e2e --max-warnings=0` passed. Whole-worktree `npm run lint` remains blocked by pre-existing errors in generated `dist` and `.worktrees/*/dist` JavaScript.
+- Comparable baseline and after screenshots are now captured from clean `origin/main` and this branch in `docs/visual-refresh/finalization/{before,after}/`: RU/EN, light/dark, initial, sticky/active navigation, closed mobile launcher, and contact-open desktop/mobile states. Temporary capture code and baseline worktree were removed.
+- External URL checks opened the approved Telegram profile, WhatsApp QR destination and GitHub profile without sending messages. Firefox smoke is blocked by the local Firefox headless process failing with `Could not find profile folder`; WebKit smoke passed 7/7 targeted navigation/contact checks. Native Safari elastic overscroll remains a required manual check.
+- The reviewed branch was pushed after Sensitive review; the PR remains open for owner review. No merge, auto-merge or production deployment was performed.
+
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
 - Baseline before implementation: formatting, typecheck, 136/136 unit tests, production build and 62/62 E2E passed. Whole-worktree lint failed on 41 pre-existing errors in the untouched, untracked `examples/` working set.

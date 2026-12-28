@@ -104,7 +104,7 @@ try {
         '@type': 'Person',
         name: profile.name[locale],
         url: config.url(locale),
-        email: `mailto:${profile.contacts.emails[0]}`,
+        email: `mailto:${profile.contacts.email}`,
         sameAs: [profile.github, profile.contacts.telegram],
         hasOccupation: { '@type': 'Occupation', name: profile.role[locale] },
         alumniOf: {
