@@ -37,7 +37,7 @@ This section preserves the initial checkpoint. Its lint blockage and PDF-tool li
 - `npm test` passed 142/142, `npm run format:check` passed, `npm run typecheck` passed, `npm run build` passed with both mandatory PDFs, and `npx eslint src tests e2e --max-warnings=0` passed. Whole-worktree `npm run lint` remains blocked by pre-existing errors in generated `dist` and `.worktrees/*/dist` JavaScript.
 - Comparable baseline and after screenshots are now captured from clean `origin/main` and this branch in `docs/visual-refresh/finalization/{before,after}/`: RU/EN, light/dark, initial, sticky/active navigation, closed mobile launcher, and contact-open desktop/mobile states. Temporary capture code and baseline worktree were removed.
 - External URL checks opened the approved Telegram profile, WhatsApp QR destination and GitHub profile without sending messages. Firefox smoke is blocked by the local Firefox headless process failing with `Could not find profile folder`; WebKit smoke passed 7/7 targeted navigation/contact checks. Native Safari elastic overscroll remains a required manual check.
-- Production publication remains gated until security review approval; no push or deployment was performed.
+- The reviewed branch was pushed after Sensitive review; the PR remains open for owner review. No merge, auto-merge or production deployment was performed.
 
 ## Responsive header and navigation Quick Fix 01 (2026-11-27)
 
